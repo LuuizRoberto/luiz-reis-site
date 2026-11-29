@@ -1,0 +1,1127 @@
+{
+  "_howToFill": {
+    "summary": "Every piece of text on the site comes from this file (English). pt.json has the SAME structure in Portuguese: when you edit one, edit the other. No copy lives in index.html.",
+    "placeholders": "Everything fictional is marked with \"placeholder\": true. Search for placeholder, replace it with the real content and delete the flag (or set it to false).",
+    "lists": "Education, experience, projects and certificates are arrays: add, remove or reorder items freely. Project filters and certificate tabs are generated from the data (a tab with no certificates is hidden).",
+    "tools": "In \"stack\" use the sprite ids: bigquery, dataform, sql, python, spark, databricks, googlecloud, looker, powerbi, dax, excel, tableau, plotly, streamlit, github, vscode, claude, gemini, ai, r, typescript, supabase, vercel, semantic, rbac, unity, sap, obsidian, powerpoint, quickbooks, railway, antigravity.",
+    "fronts": "In projects.items[].front use: data-engineering, analytics-engineering, data-analysis, ia. Display names live in projects.fronts.",
+    "certificates": "Each certificate: { name, institution (id from certificates.institutions), date (YYYY-MM), hours (number or null), credentialId (text or \"\"), credentialUrl (official verification page or \"\"), certificateUrl (PDF/image in assets/certificados/ or an external link, or \"\"), placeholder }. A button with no link is not rendered.",
+    "dates": "Education and experience use period (free text, e.g. \"2021 – 2023\") and startYear/endYear (year shown on the timeline rail).",
+    "cv": "Put the PDFs in assets/cv/ and update contact.cvUrl and contact.cvFile (downloaded file name). Each language points to its own file.",
+    "images": "Projects accept \"image\" (path in assets/img/). Without it, the site uses a sample image.",
+    "projects": "Each project: { id, front (data-engineering | analytics-engineering | data-analysis | ia), title, summary (1 card sentence), impact (1 highlighted sentence), stack [ids], image (optional), detail: { role, period, context, problem, solution, steps [list], results [list], learnings } }. 3 per area; array order is screen order.",
+    "education": "Each education item: { course, institution, period, startYear, endYear, status (done | ongoing), brand (seal color), icon (sprite icon, e.g. l-graduation, l-cog), logo (optional: image path, e.g. assets/img/logos/fecap.png — replaces the icon when set) }."
+  },
+  "meta": {
+    "lang": "en",
+    "title": "Luiz Reis · Analytics Engineer",
+    "description": "Luiz Reis — Analytics Engineer. Data modeling, pipelines and trustworthy metrics with BigQuery, Dataform, Python and Spark.",
+    "ogTitle": "Luiz Reis · Analytics Engineer",
+    "ogDescription": "Data modeling, pipelines and trustworthy metrics. Portfolio, career and stack.",
+    "ogLocale": "en_US"
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "home": "Luiz Reis — home",
+    "nav": "Sections",
+    "footerNav": "Footer links",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "lang": "Language",
+    "stack": "Tools",
+    "filters": "Filter projects by area",
+    "tabs": "Certificates by institution",
+    "copyEmail": "Copy email"
+  },
+  "nav": {
+    "about": "About",
+    "education": "Education",
+    "experience": "Experience",
+    "projects": "Projects",
+    "certificates": "Certificates",
+    "contact": "Contact"
+  },
+  "toolLabels": {
+    "semantic": "Semantic layer",
+    "ai": "AI",
+    "googlecloud": "GCP"
+  },
+  "hero": {
+    "eyebrow": "Portfolio · Career · Stack",
+    "role": "Analytics Engineer · Data & Analytics",
+    "ledePrefix": "I turn raw data into",
+    "rotator": [
+      "models",
+      "metrics",
+      "decisions",
+      "products"
+    ],
+    "ctaProjects": "See projects",
+    "ctaContact": "Contact",
+    "photoAlt": "Luiz Reis smiling, arms crossed, with the city in the background",
+    "query": {
+      "roleLabel": "role",
+      "roleValue": "Analytics Engineer",
+      "focusLabel": "focus",
+      "focusValue": "Data & Analytics",
+      "stackLabel": "stack",
+      "status": "1 row · fresh"
+    },
+    "stack": [
+      "bigquery",
+      "dataform",
+      "sql",
+      "python",
+      "spark",
+      "databricks"
+    ],
+    "figcaption": "fig. 01 · portrait",
+    "scrollCue": "scroll to explore",
+    "runlog": [
+      "stg_career",
+      "int_projects",
+      "mart_luiz_reis"
+    ],
+    "runlogDone": "Done.",
+    "runlogSummary": "3 models · 0 errors"
+  },
+  "about": {
+    "eyebrow": "01 · About",
+    "title": "Who",
+    "titleHl": "I am",
+    "pitch": "I'm an Analytics Engineer with a degree in Economics from FECAP, and my whole professional journey has been built in data.",
+    "more": "I've been working in this field for more than 5 years and, throughout that time, I've worked across many fronts, which made me a very versatile professional able to create and develop end-to-end data projects. Early in my career I worked as a Data Analyst, in other words, developing dashboards, building metrics and running exploratory studies. Then I started working as a Data Engineer, building ingestion pipelines from many kinds of sources, such as databases, APIs, CRMs and files, bringing that data into the lake and making everything available, modeled and structured, in the gold layer, ready for consumption. With that experience I became an Analytics Engineer, working on the two main data fronts and across the full project cycle, from ingestion to modeling, governance and data delivery. I've also had the chance to develop and take part in classic AI projects, such as churn models, and generative AI projects, for customer service classification and information extraction, always focused on turning data into solutions that support business decisions.",
+    "highlights": [
+      {
+        "value": "5+",
+        "label": "years in data",
+        "detail": "From data analyst to analytics engineer, working end to end: ingestion, governance, modeling and consumption."
+      },
+      {
+        "value": "{certs}",
+        "label": "certifications",
+        "detail": "Google Cloud, Databricks, Asimov Academy, Udemy and Data Science Academy, all with verifiable credentials."
+      },
+      {
+        "label": "Core stack",
+        "detail": "The everyday tools, from raw data to AI agents.",
+        "tools": [
+          "databricks",
+          "googlecloud",
+          "bigquery",
+          "dataform",
+          "agentplatform",
+          "spark",
+          "sql",
+          "python",
+          "langchain",
+          "agno",
+          "powerbi",
+          "looker",
+          "streamlit",
+          "claudecode"
+        ]
+      }
+    ]
+  },
+  "education": {
+    "eyebrow": "02 · Education",
+    "title": "Academic",
+    "titleHl": "background",
+    "statusLabels": {
+      "done": "Completed",
+      "ongoing": "In progress"
+    },
+    "items": [
+      {
+        "course": "Bachelor's degree in Economics",
+        "institution": "Fundação Escola de Comércio Álvares Penteado (FECAP)",
+        "period": "2019 – 2022",
+        "startYear": 2019,
+        "endYear": 2022,
+        "status": "done",
+        "icon": "l-graduation",
+        "brand": "#2E9D5B",
+        "logo": ""
+      },
+      {
+        "course": "High school integrated with a Mechatronics technical program",
+        "institution": "ETEC Professor Basilides de Godoy",
+        "period": "2015 – 2017",
+        "startYear": 2015,
+        "endYear": 2017,
+        "status": "done",
+        "icon": "l-cog",
+        "brand": "#D6303B",
+        "logo": ""
+      }
+    ]
+  },
+  "experience": {
+    "eyebrow": "03 · Experience",
+    "title": "Professional",
+    "titleHl": "experience",
+    "yearLabel": "year",
+    "currentLabel": "Current",
+    "items": [
+      {
+        "company": "Avenue",
+        "logo": "assets/img/logos/avenue.svg",
+        "role": "Senior Analytics Engineer",
+        "period": "Aug 2026 – present",
+        "startYear": 2026,
+        "current": true,
+        "location": "Full-time · São Paulo · Hybrid",
+        "summary": "Development and maintenance of analytical pipelines in Python and SQL, ensuring reliable, scalable and consumption-ready data in the Data Warehouse.",
+        "achievements": [
+          "Data ingestion and Star Schema modeling.",
+          "Design of the Finance data architecture, using Dataform to transform data across the bronze, silver and gold layers.",
+          "Creation and maintenance of the Looker semantic layer.",
+          "Performance studies and impact analyses, such as adoption forecasts for new features, and dashboards that track Avenue's performance throughout the day and the month.",
+          "Development of dashboards in Python, Looker and Power BI and maintenance of the main reports.",
+          "Creation of apps using Generative AI."
+        ],
+        "stack": [
+          "python",
+          "sql",
+          "spark",
+          "databricks",
+          "bigquery",
+          "looker",
+          "powerbi",
+          "semantic",
+          "googlecloud",
+          "streamlit",
+          "dataform",
+          "claudecode"
+        ]
+      },
+      {
+        "company": "Avenue",
+        "logo": "assets/img/logos/avenue.svg",
+        "role": "Mid-level Data Engineer",
+        "period": "Aug 2023 – Aug 2026",
+        "startYear": 2023,
+        "current": false,
+        "location": "Full-time · Hybrid",
+        "summary": "Development of data ingestion and export pipelines, with governance and modeling from the bronze layer to gold.",
+        "achievements": [
+          "Ingestion pipelines from many sources, such as databases, APIs, CRM and JSON, CSV and Parquet files.",
+          "Data export pipelines to Itaú.",
+          "Data modeling (Star Schema), exploratory analysis and query optimization in BigQuery, supporting advanced analytics and data-driven decision-making.",
+          "Modeling of the Looker semantic layer, plus fact and dimension tables, new data products and procedure refactoring.",
+          "Data governance with access controls, Row Level Security, Column Mask and security standards on Databricks and Looker.",
+          "Creation and maintenance of a Looker API for partners.",
+          "Consulting for Avenue's other data teams on SQL query efficiency."
+        ],
+        "stack": [
+          "python",
+          "sql",
+          "spark",
+          "databricks",
+          "bigquery",
+          "looker",
+          "semantic",
+          "googlecloud"
+        ]
+      },
+      {
+        "company": "Avenue",
+        "logo": "assets/img/logos/avenue.svg",
+        "role": "Junior Data Analyst",
+        "period": "Aug 2021 – Aug 2023",
+        "startYear": 2021,
+        "current": false,
+        "location": "Full-time · Hybrid",
+        "summary": "Development of dashboards, metrics and exploratory studies for the business areas, already taking the first steps in data modeling.",
+        "achievements": [
+          "Creation of Looker and Power BI dashboards based on each area's needs.",
+          "Definition and construction of metrics and KPIs together with the business areas.",
+          "Exploratory studies using SQL and Python to support business decisions.",
+          "Handling data requests from the business areas, with extracts and ad hoc analyses.",
+          "Automation of recurring reports.",
+          "Validation and quality checks of the data in dashboards and Data Warehouse tables.",
+          "Creation of fact and dimension tables and materialized views."
+        ],
+        "stack": [
+          "looker",
+          "powerbi",
+          "sql",
+          "python",
+          "bigquery"
+        ]
+      },
+      {
+        "company": "Avenue",
+        "logo": "assets/img/logos/avenue.svg",
+        "role": "Data Analyst Intern",
+        "period": "Apr 2021 – Aug 2021",
+        "startYear": 2021,
+        "current": false,
+        "location": "Internship",
+        "summary": "",
+        "achievements": [],
+        "stack": []
+      }
+    ]
+  },
+  "projects": {
+    "eyebrow": "04 · Projects",
+    "title": "Selected",
+    "titleHl": "projects",
+    "lede": "Three projects per area. Pick an area and open each project to see the context, how it was built and the result.",
+    "fronts": {
+      "data-engineering": "Data Engineering",
+      "analytics-engineering": "Analytics Engineering",
+      "data-analysis": "Performance Analyst",
+      "ia": "AI"
+    },
+    "labels": {
+      "details": "See project details",
+      "close": "Close",
+      "impact": "Impact",
+      "role": "Role",
+      "period": "Duration",
+      "context": "Context",
+      "problem": "Problem",
+      "solution": "Solution",
+      "steps": "How it was built",
+      "results": "Results",
+      "learnings": "Takeaway",
+      "stack": "Stack",
+      "ariaDetails": "See details of the {name} project",
+      "status": "{n} {front} projects"
+    },
+    "items": [
+      {
+        "id": "ingestao-ga4",
+        "front": "data-engineering",
+        "title": "Google Analytics Data Ingestion",
+        "summary": "Ingestion of GA4 browsing data into the lake and delivery in Looker, relating App and Web behavior to transactional data.",
+        "impact": "Around 2 million browsing events per day in the lake, used by PMs across the company.",
+        "stack": [
+          "python",
+          "spark",
+          "databricks",
+          "bigquery",
+          "sql",
+          "looker",
+          "semantic",
+          "googlecloud"
+        ],
+        "detail": {
+          "role": "Designed and built the whole ingestion structure and framework, with help from the Infra and Cyber teams to grant access",
+          "period": "1 month, with continuous improvements to the modeling and Looker",
+          "context": "Avenue's PMs needed to understand how browsing on App and Web related to transactional data, to find possible gaps in the platform.",
+          "problem": "GA4 data wasn't in the lake. Google Analytics offers no API or database to consume from, and its BigQuery export creates a separate table for each day, with no consolidation. There was no history either: data is only exported from the moment of the integration onward.",
+          "solution": "Centralize GA4 data in the Data Lake following the medallion architecture and deliver it structured in the Data Warehouse and the Looker semantic layer, ready for dashboards.",
+          "steps": [
+            "Alignment with the requesters to understand the views and metrics they wanted, and from there design the ingestion architecture.",
+            "Connection of GA4 to a GCP project, which started exporting the data to a BigQuery dataset.",
+            "Development of an object-oriented Python ingestion framework, with Spark on Databricks, that pulls the data daily and consolidates the daily tables into a single table in the bronze layer (L1).",
+            "Writing only the latest snapshot of each record to the silver layer (L2), by the source primary key, and a SQL procedure that models the data and delivers it to the gold layer (L3).",
+            "Creation of a dedicated Looker project and development of the semantic layer in LookML.",
+            "Application of governance rules and access permissions for each user group."
+          ],
+          "results": [
+            "Around 2 million events per day started flowing into the lake automatically.",
+            "PMs started building access and per-page browsing metrics for App and Web directly in Looker.",
+            "The same base also started measuring advisor engagement on the platform.",
+            "GA4's daily tables became a single source, growing since the integration and refreshed every day.",
+            "I provided the technical support so the requesters could build their own dashboards."
+          ],
+          "learnings": "I would design the ingestion framework differently, handling GA4's nested fields right at ingestion. That would have avoided rework and the higher SQL processing cost in the later layers."
+        }
+      },
+      {
+        "id": "ingestao-matera",
+        "front": "data-engineering",
+        "title": "Accounting Data Ingestion",
+        "summary": "Ingestion of accounting data from the ERP into the lake, automating FP&A's daily spreadsheet exports and feeding risk calculations.",
+        "impact": "No more daily manual exports for the month-end close, and a base that makes it possible to retire a paid tool.",
+        "stack": [
+          "spark",
+          "python",
+          "databricks",
+          "bigquery",
+          "sql"
+        ],
+        "detail": {
+          "role": "Built solo, end to end",
+          "period": "2 months, much of it spent on access approvals, the API key and network access to the ERP",
+          "context": "The FP&A team exported a spreadsheet from Matera, Avenue's ERP, every day and consolidated the accounting entries manually until the month-end close. The Risk team also needed account balances for its calculations.",
+          "problem": "The close depended on daily manual exports, and the ERP's balance endpoint only returned one account at a time, with no consolidated list of all accounts.",
+          "solution": "Bring accounting entries and balances into the lake, automating the export, supporting the month-end close and serving as the base for risk calculations.",
+          "steps": [
+            "Alignment with the requesters, who needed accounting entries and final balances for tracking reports and to automate parts of the close.",
+            "Understanding the source with Matera's support team: data, documentation and integration.",
+            "A rule to work around the missing account list: if an account had an entry, it has a balance. The pipeline pulls the entries, extracts the distinct accounts and queries each balance.",
+            "Development of an object-oriented Python ingestion framework, with Spark, writing to the Databricks catalog and a BigQuery dataset.",
+            "An education phase with the business areas, helping teams extract what they needed for reports and automations."
+          ],
+          "results": [
+            "FP&A stopped exporting spreadsheets manually every day for the close.",
+            "Accounting entries and balances became centralized in Databricks and BigQuery.",
+            "With this base, the Risk team is building a system in Python, SQL and AI that makes it possible to retire a paid tool."
+          ],
+          "learnings": "In ERP integrations, the longest lead time isn't the code, it's access. Today I would request permissions, the API key and network access on day one, in parallel with development."
+        }
+      },
+      {
+        "id": "governanca-dados",
+        "front": "data-engineering",
+        "title": "Data Governance and Protection",
+        "summary": "Column Mask and Row Level Security rules in Databricks so each person sees only the confidential and PII data they actually need.",
+        "impact": "Around 30% of unnecessary access removed, with more than 30 access groups in Unity Catalog.",
+        "stack": [
+          "databricks",
+          "unity",
+          "sql",
+          "rbac",
+          "looker"
+        ],
+        "detail": {
+          "role": "Designed and built the groups and permission rules, applied to every table and every field",
+          "period": "About 1 month",
+          "context": "Avenue handles confidential information, such as transaction volume and revenue, as well as sensitive personal data of clients. Many people had access to this information without needing it for their work.",
+          "problem": "There was no control by data type: anyone who could read a table saw every column, including name, tax ID, email, phone, address and revenue.",
+          "solution": "Build Column Mask and Row Level Security rules in Databricks, one for each type of sensitive data, allowing visibility only to authorized groups, in Databricks and Looker.",
+          "steps": [
+            "Mapping the types of confidential and PII data, such as name, tax ID, email, phone, address and revenue.",
+            "A Column Mask rule for each data type, showing the real value only to authorized groups.",
+            "Row Level Security to restrict visible rows according to each person's group.",
+            "More than 30 access groups created in Databricks Unity Catalog, also reflected in Looker.",
+            "An access request flow through a Jira ticket, approved by the requester's manager, the Head of Data and the data team's leadership.",
+            "Development of a framework that, once the ticket is approved, takes the requester's email and grants the permission on the requested data right away."
+          ],
+          "results": [
+            "Around 30% of improper or unnecessary access was removed.",
+            "Each employee now accesses only the information they need for their work.",
+            "Sensitive personal and financial data is masked for anyone outside the authorized groups.",
+            "Every access grant now has a logged request and formal three-level approval."
+          ],
+          "learnings": "I would make the access flow even more automated. Today, after approval, the framework grants the permission from the requester's email, but I would move the whole process to MyAccess, from request to grant, with no manual step."
+        }
+      },
+      {
+        "id": "arquitetura-finance",
+        "front": "analytics-engineering",
+        "title": "Finance Spoke: Data Structure",
+        "summary": "Design of Finance's data platform in Avenue's new hub-and-spoke architecture, with 11 layered datasets, 7 architecture principles and version-controlled transformations in Dataform.",
+        "impact": "A dedicated data platform for Performance, FP&A and Accounting, isolated where needed and shared where it makes sense.",
+        "stack": [
+          "googlecloud",
+          "bigquery",
+          "dataform",
+          "sql",
+          "github",
+          "looker",
+          "semantic",
+          "powerbi"
+        ],
+        "detail": {
+          "role": "Owner of the initiative and of the design of the entire platform, leading the setup with the Cloud, Data Engineering and Cyber teams, and owner of the Performance front's datasets",
+          "period": "About 5 months",
+          "context": "Avenue is replacing data marts and team-specific catalogs with a hub-and-spoke architecture: each team gets its own GCP project and owns the ingestion, transformation and modeling of its data. Corporate data, such as clients, custody, orders, inflows, revenue and FX, stays with the Data Engineering team and reaches each spoke through Analytics Hub, without copies.",
+          "problem": "The Finance team has three fronts, Performance, FP&A and Accounting, which read the same sources but model the data in different ways. A structure had to be designed from scratch that avoided three versions of the same information without limiting each front's autonomy. In addition, Finance's Looker project was still connected to the Data Engineering team's environment.",
+          "solution": "A platform with a single source and independent models: a shared Raw layer, Silver and Gold layers separated by front, version-controlled transformations in Dataform and Gold as the only consumption point for Looker, Power BI, apps and AI projects.",
+          "steps": [
+            "Discovery and alignment with Finance's three fronts and with the Cloud and Data Engineering teams, to define what would be isolated per front and what would be shared.",
+            "Design of an 11-dataset structure: 3 connection datasets receiving corporate data through Analytics Hub, 1 development dataset and 7 production ones, with a shared Raw layer plus a Silver and a Gold for each front.",
+            "Definition of the Raw layer, where ingestions write data exactly as the source delivers it, partitioned by extraction date. This design allows any day to be reprocessed without duplicating records, and each table carries the prefix of the front responsible for the ingestion.",
+            "Definition of each front's Silver layer, which joins Raw with corporate data and handles cleaning, typing, deduplication and per-domain calculations. For example, each revenue source has its own table with the basic calculations already applied.",
+            "Definition of each front's Gold layer, with a Star Schema model of facts and dimensions, plus aggregated tables shaped for each report, so dashboards can be built quickly and without repeated calculations. In the revenue example, the total revenue table is the union of the Silver tables.",
+            "Creation of naming standards for each layer: stg_, fact_, dim_ and agg_ table prefixes, snake_case columns in Silver and UpperCamelCase in Gold, currency stated in the name of amounts and time zone conversion only in Gold.",
+            "Implementation of all transformations between layers in Dataform, with table dependencies, uniqueness and required-field tests, incremental partitioned tables, automatic validation of every pull request and mandatory approval from each front's owner.",
+            "Creation of a development dataset, where every table is built and checked against the source before being promoted to production. In production, only service accounts have write access.",
+            "Organization of 7 GitHub repositories, separating ingestion, apps and AI projects per front, plus a repository dedicated to the Dataform transformations.",
+            "Definition of security rules: credentials stored in Secret Manager, with access granted secret by secret, and permissions assigned to groups rather than individuals.",
+            "Connection of Looker directly to the spoke, with connections and permissions set up together with the Cyber team, and definition of Gold as the only consumption point, with metrics centralized in the Looker semantic layer.",
+            "Full platform documentation in Confluence, with the 7 architecture principles, the standards adopted, access guides, best practices and a log of the points still open."
+          ],
+          "results": [
+            "Performance, FP&A and Accounting now have their own platform, with a single data source and independent models per front.",
+            "Every production table is now version-controlled, tested and reviewed code, with its owner identified in the name or dataset.",
+            "Refreshes now follow the dependencies between tables instead of fixed schedules.",
+            "Finance's Looker now consumes data directly from the spoke, and 5 reports are being migrated gradually to the new structure.",
+            "New ingestions, such as the accounting data one, have already been built within this structure, and the documentation allows each area to evolve autonomously."
+          ],
+          "learnings": "I would have integrated ingestion and Dataform from the start. Today they run on independent schedules, and a data freshness check, or an orchestrator, would ensure no layer is processed before the day's load completes. I would also have defined the backup and recovery strategy as part of the platform's initial design."
+        }
+      },
+      {
+        "id": "jira-contas-a-pagar",
+        "front": "analytics-engineering",
+        "title": "Jira Data Architecture: Accounts Payable",
+        "summary": "Daily pipeline that takes Accounts Payable tickets from Jira to Looker, with ingestion in Python, Raw, Silver and Gold layers in Dataform and an explore ready for analysis.",
+        "impact": "The team stopped building the report by hand every week and started tracking due dates day by day, with data refreshed on D-1.",
+        "stack": [
+          "jira",
+          "python",
+          "databricks",
+          "googlecloud",
+          "bigquery",
+          "dataform",
+          "sql",
+          "looker",
+          "semantic"
+        ],
+        "detail": {
+          "role": "Owned the project end to end, from the proposal to the Accounts Payable team to the delivery of the explore in Looker",
+          "context": "The Accounts Payable team tracks every company payment as a ticket in Jira. To build their reports, the team exported the tickets as CSV files, merged them into a large Excel spreadsheet and uploaded that spreadsheet every week to a Power BI report.",
+          "problem": "The process was manual and weekly, and took time that should have gone into analysis. On top of that, the report only offered a monthly view of due dates, and some payments ended up slipping through.",
+          "solution": "Bring the Jira data into the Finance project in Looker, with an automated daily ingestion and versioned transformations, so the report would refresh on its own on D-1 and the team could focus only on analysis and ticket follow-up.",
+          "steps": [
+            "Conversations with the Accounts Payable team to understand their reporting routine and map which ticket fields were used to track payments made and payments coming due.",
+            "Proposal to bring this data into the Finance project in Looker, which I had already built, with a daily refresh instead of weekly manual uploads.",
+            "Development of the ingestion in Python, running on Databricks, which queries the Jira API every day and returns only the fields needed for tracking.",
+            "Loading of the data into the Raw layer of the Finance project in BigQuery, keeping each extraction as a daily snapshot of the tickets.",
+            "Construction of the Silver layer in Dataform, cleaning the data and selecting the latest snapshot of each ticket, so every payment appears only once and with its current status.",
+            "Construction of the Gold layer in Dataform, with the Accounts Payable transformations and business rules, such as splitting payments made from payments coming due and tracking due dates.",
+            "Creation of the Looker view with the full semantic layer, with metrics and a description for every field, published in an explore for the team's users."
+          ],
+          "results": [
+            "The manual process of exporting CSVs from Jira and updating the spreadsheet every week was eliminated.",
+            "The report now refreshes on its own every day, on D-1.",
+            "Due date tracking moved from a monthly view to a daily view, and payments stopped slipping through.",
+            "The team now spends its time on analysis and ticket follow-up, rather than on preparing the data."
+          ]
+        }
+      },
+      {
+        "id": "evolucao-dw",
+        "front": "analytics-engineering",
+        "title": "Data Warehouse: Continuous Evolution and Support",
+        "summary": "A set of recurring requests in Avenue's Data Warehouse, such as new ingestions, facts and dimensions, new fields, procedure refactoring and single sources of truth for critical metrics.",
+        "impact": "A Data Warehouse that keeps up with the business, with models for every new product, cheaper and more reliable processes and indicators standardized across teams.",
+        "stack": [
+          "bigquery",
+          "sql",
+          "dataform",
+          "python",
+          "googlecloud"
+        ],
+        "detail": {
+          "role": "Analytics Engineer leading data modeling and Data Warehouse evolution requests for the business teams",
+          "period": "Ongoing",
+          "context": "Beyond the larger projects, day-to-day Analytics Engineering at Avenue involves a constant flow of requests from the business teams. New products need data, reports need new fields and source systems change, and the Data Warehouse has to keep up with all of it without breaking whoever already consumes the tables.",
+          "problem": "Each request looks small on its own, but together they decide whether the Data Warehouse can be trusted. Without standards, metrics show different numbers in each team, processes get slow and expensive and tables break when the source changes.",
+          "solution": "Handle every request following Data Warehouse best practices, with dimensional modeling, documented business rules, monitoring of the impact on consumers and continuous optimization of the refresh processes.",
+          "steps": [
+            "New data ingestions requested by the teams, bringing each source into the Data Warehouse.",
+            "Creation and evolution of fact and dimension tables, modeled according to Data Warehouse best practices and designed to perform well in operational and strategic analyses.",
+            "Addition of new fields and attributes, documenting the business rules and monitoring the impact on the tables' consumers.",
+            "Refactoring of procedures and refresh processes to improve performance, reduce processing cost and make daily deliveries more reliable.",
+            "Refactoring of the Banking procedures after the change in the source system, covering transactions, clients and balances.",
+            "Data modeling for new products, creating the structures for each product's metrics, calculations and events.",
+            "Creation of single sources of truth (SoT) for critical metrics, keeping teams aligned and indicators standardized."
+          ],
+          "results": [
+            "Teams got new sources and models whenever a product or report needed them.",
+            "Refresh processes became faster, cheaper and more reliable.",
+            "Critical metrics gained a single source, with the same number across every team.",
+            "The change in the Banking source system was absorbed by refactoring the transactions, clients and balances procedures."
+          ]
+        }
+      },
+      {
+        "id": "finance-today",
+        "front": "data-analysis",
+        "title": "Finance Today: Avenue Performance in Real Time",
+        "summary": "Dashboard for the office TV that turns Avenue's real-time numbers into a performance view, showing how the company is doing throughout the day and the month in net inflow, FX, trades, accounts, activations and customer support.",
+        "impact": "The TV stopped showing only real-time numbers and started showing the company's performance throughout the day and the month, with ready-made comparisons for every indicator.",
+        "stack": [
+          "looker",
+          "bigquery",
+          "dataform",
+          "sql",
+          "semantic",
+          "github"
+        ],
+        "detail": {
+          "role": "Owned the project, from the Dataform tables to the dashboard published in Looker",
+          "period": "About 2 months",
+          "context": "Avenue already tracked the day's numbers on an office TV, with a Looker dashboard called Finance Today. It showed the numbers in real time, but did not tell whether the day or the month were going well or badly.",
+          "problem": "The idea was to bring a performance lens to this dashboard. More than showing the numbers of the moment, it needed to make it possible to see the company's performance throughout the day and throughout the month, compared with previous periods. On top of that, some tiles in the old dashboard returned errors, the indicators came from sources refreshed at different paces and the comparisons had to be calculated without making Looker heavy.",
+          "solution": "A three-layer architecture, where Dataform defines the number, Looker serves lean views with caching and the Data App calculates the comparisons, all in a dashboard designed for a full-screen TV.",
+          "steps": [
+            "Mapping of the indicators in the dashboard already on the TV and how each one was calculated, so the new dashboard would match the numbers the team already used.",
+            "TV layout prototyping over several rounds, testing arrangement, number formats, charts and colors until reaching a clean dashboard, in English and with no scrolling.",
+            "Creation in Dataform of daily aggregated tables for custody, net inflow, FX, trades, clients, new accounts and activations, each one checked against its source table before going to production.",
+            "Creation of per-minute tables for leads, accounts and support cases, coming from the CRM, to feed the real-time part.",
+            "Construction of the semantic layer in Looker, with one lean view and one explore per table, a shared calendar for reference dates and a cache refreshed whenever the table changes.",
+            "Development of the dashboard as a Looker Data App, with comparisons calculated in the app itself. The day is compared with the daily average of the previous month and of the same month last year up to the same time, and the month with the same period of the previous month and of last year.",
+            "Addition of supporting blocks, such as cumulative intraday curves for net inflow, FX and trades, the largest movements, trades by product, support cases by origin and a segment by channel matrix.",
+            "Reconciliation of the numbers against the old dashboard and BigQuery, with fixes such as converting the time zone to São Paulo and separating fixed income maturities from sales.",
+            "Publishing and evolving in short versions, with automatic validation before every update and the code versioned on GitHub."
+          ],
+          "results": [
+            "The office TV now shows the company's performance, not just the numbers of the moment, with the day and the month on the same screen.",
+            "Every indicator now comes with a ready-made comparison, showing at a glance whether the day and the month are above or below expectations.",
+            "The day's numbers match the old dashboard, now backed by versioned and tested tables in Dataform.",
+            "The tables and explores built for the dashboard became available for other reports from the team."
+          ]
+        }
+      },
+      {
+        "id": "escritorios-b2b",
+        "front": "data-analysis",
+        "title": "B2B Offices Performance",
+        "summary": "A spreadsheet request that became an opportunities dashboard in Looker, to cross the indicators of B2B partner offices, apply filters and find the ones that were not performing.",
+        "impact": "The dashboard identified more than 650 underperforming offices and a savings opportunity of approximately US$ 2 million.",
+        "stack": [
+          "looker",
+          "bigquery",
+          "sql",
+          "python",
+          "semantic"
+        ],
+        "detail": {
+          "role": "Owned the project, from the dashboard design to publishing it in Looker",
+          "context": "Avenue serves part of its clients through B2B partner offices, which are compensated in two ways. Most earn commission on the clients in their book, and in some partnerships, instead of a commission, the office's clients get a 50% discount. The initial request was simple, an Excel spreadsheet with each office's performance.",
+          "problem": "A spreadsheet would answer a one-off question, but would not allow crossing information or testing scenarios. With hundreds of offices, it was hard to see which ones were growing, which were losing assets and which gave no return for the partnership compensation.",
+          "solution": "Turn the request into an opportunities dashboard in Looker, with a filterable table, a profile for each office and a scatter chart with an attention quadrant, to find opportunities to improve office performance and even evaluate terminating partnerships.",
+          "steps": [
+            "Discussion of the initial spreadsheet request and a proposal to turn it into an opportunities dashboard, allowing users to cross information, apply filters and explore the main indicators.",
+            "Definition of the metrics from the office performance explore, with custody, net inflow, revenue, clients, new accounts, FX and trades.",
+            "Dashboard prototyping with fictitious data, to validate the interface without exposing internal data.",
+            "Construction of the table with value range filters, which accept formats such as 500k and 1.5M, and two column views, a summary one and a full one with FX and trades.",
+            "Creation of a profile for each office, opened from the list or by clicking on the chart.",
+            "Creation of the scatter analysis on a logarithmic scale, where the user picks the axis variables and cutoffs, and offices in the attention quadrant are highlighted.",
+            "Packaging of the dashboard as a Looker Data App, in a single file that queries the explore live with the permissions of whoever opens it, with no embedded data.",
+            "Local tests with a Looker simulator, automatic app validation and publishing.",
+            "Data quality review of the explore, logging improvement points for the data team, such as empty identifiers and duplicated office names.",
+            "Analysis with the dashboard, crossing net inflow, new clients and revenue to find offices that were compensated without bringing new clients or new money.",
+            "Calculation of the savings in a termination scenario, adding the commission that would no longer be paid and the 50% discount that would no longer be given to clients of offices with that type of partnership."
+          ],
+          "results": [
+            "A spreadsheet request became an ongoing analysis tool that allows crossing indicators and testing cutoffs, instead of answering a single question.",
+            "More than 650 offices were identified as not performing as they should. They were compensated, through commission or a discount for their clients, on a book that already existed, without bringing new clients or new money, and in some cases assets were even leaving Avenue.",
+            "Terminating these partnerships represents a savings opportunity of approximately US$ 2 million, ending the commission paid to some of them and the 50% discount given to the clients of the others.",
+            "The dashboard queries data live and respects each user's permissions, storing no numbers."
+          ]
+        }
+      },
+      {
+        "id": "ucits-after-hours",
+        "front": "data-analysis",
+        "title": "UCITS After Hours: Impact and Adoption Study",
+        "summary": "Study that projected the adoption, volume and revenue of a new feature to trade UCITS outside European market hours, used as the basis for the leadership decision.",
+        "impact": "With only 30% adoption, after hours volume would be twice the volume traded while the market was open, and the actual results after launch came very close to the study.",
+        "stack": [
+          "sql",
+          "bigquery"
+        ],
+        "detail": {
+          "role": "Owned the study, from defining the audience with the Investments team to presenting it to leadership",
+          "context": "UCITS are European market funds, and because of the time zone, that exchange's trading hours leave Brazilian clients little time to trade. The Investments team wanted to launch UCITS After Hours, a feature that would let clients buy the product after the European market closed, during Brazilian business and exchange hours.",
+          "problem": "Before moving forward with development, we needed to know whether the feature was worth it, meaning how many clients would use it and how much volume and revenue it could bring.",
+          "solution": "An impact study that used client behavior while the market was open to project adoption after hours, looking only at clients who visited the UCITS page after the European market had closed.",
+          "steps": [
+            "Alignment with the Investments team to understand the feature and define the target audience. We landed on clients who visited the platform and the UCITS buy page after the European market closed.",
+            "SQL extraction of page visits, orders sent, volume, revenue and clients who traded UCITS, combined into one big table to make the analysis easier.",
+            "Calculation of a take rate while the market was open, dividing, each month, the number of clients who sent orders by the total number of clients who visited the UCITS page.",
+            "Identification of clients who visited the platform only while the European market was closed, with no visits while it was open.",
+            "Application of the take rate to this audience, with the conservative assumption that only 30% of it would adopt the product, to reach the number of clients who would send orders.",
+            "Projection of orders, volume and revenue based on the average number of orders per client, and of growth over time in the same proportion as the growth of active UCITS clients.",
+            "Presentation of the results to leadership, showing that the feature made sense for the business.",
+            "Monitoring of the feature after launch, comparing actual results with the projection."
+          ],
+          "results": [
+            "The projection showed that, even with only 30% adoption, after hours volume would be twice the volume traded while the market was open.",
+            "The study supported the decision to move forward with the feature, which was implemented.",
+            "After launch, the results came very close to what the study had projected.",
+            "Comparing actual and projected results helped find orders that were not being processed, due to an issue at the custodian."
+          ]
+        }
+      },
+      {
+        "placeholder": true,
+        "id": "assistente-metricas",
+        "front": "ia",
+        "title": "Metrics assistant",
+        "summary": "Ask in plain language, get the official metric and the SQL behind it.",
+        "impact": "60% of recurring questions solved without a ticket.",
+        "stack": [
+          "python",
+          "claude",
+          "streamlit",
+          "semantic"
+        ],
+        "detail": {
+          "role": "Analytics engineer + AI",
+          "period": "2 months · 2025",
+          "context": "The data team answered the same simple questions several times a week.",
+          "problem": "Questions like \"how much did we sell yesterday\" took hours of the team's time and sometimes got different numbers.",
+          "solution": "An LLM restricted to the semantic layer, a Streamlit interface and a log of questions and answers.",
+          "steps": [
+            "Restricted the model to the official metrics in the semantic layer.",
+            "Built prompts with examples and each metric's definition.",
+            "Created the Streamlit interface showing the SQL used.",
+            "Logged questions to improve answers."
+          ],
+          "results": [
+            "60% of recurring questions without a ticket.",
+            "Answers always use the official metric.",
+            "The log shows what the business asks most."
+          ],
+          "learnings": "Giving the model only the semantic layer, not the whole database, is what makes it trustworthy."
+        }
+      },
+      {
+        "placeholder": true,
+        "id": "classificador-tickets",
+        "front": "ia",
+        "title": "Ticket classifier",
+        "summary": "Automatic triage of support tickets by topic and urgency.",
+        "impact": "92% agreement with human review.",
+        "stack": [
+          "python",
+          "gemini",
+          "bigquery"
+        ],
+        "detail": {
+          "role": "Data engineer + AI",
+          "period": "6 weeks · 2025",
+          "context": "The support queue was triaged by hand.",
+          "problem": "Urgent tickets waited 2 days on average to reach the right person.",
+          "solution": "LLM classification plus business rules, with results written to BigQuery for monitoring.",
+          "steps": [
+            "Labeled a sample of 500 tickets with the support team.",
+            "Wrote the classification prompt with examples for each topic.",
+            "Combined the model with rules for critical cases.",
+            "Measured agreement with human review every week."
+          ],
+          "results": [
+            "Instant triage.",
+            "92% agreement with human review.",
+            "Urgent tickets handled the same day."
+          ],
+          "learnings": "Simple rules alongside the model cover the cases where being wrong is expensive."
+        }
+      },
+      {
+        "placeholder": true,
+        "id": "resumo-reunioes",
+        "front": "ia",
+        "title": "Automatic meeting summaries",
+        "summary": "Transcript, summary and decision list sent at the end of every meeting.",
+        "impact": "3 hours a week saved per manager.",
+        "stack": [
+          "python",
+          "gemini",
+          "googlecloud"
+        ],
+        "detail": {
+          "role": "Applied AI developer",
+          "period": "1 month · 2025",
+          "context": "Managers spent hours writing minutes and chasing decisions.",
+          "problem": "Decisions got lost between meetings and nobody knew who owned what.",
+          "solution": "A pipeline that transcribes, summarizes with an LLM and extracts decisions and owners, sending everything by email.",
+          "steps": [
+            "Connected meeting recordings to the transcription service.",
+            "Built the summary prompt with a fixed format for decisions and owners.",
+            "Sent the result by email and to a tracking sheet.",
+            "Collected feedback to tune tone and length."
+          ],
+          "results": [
+            "3 h a week saved per manager.",
+            "Decisions traceable per meeting.",
+            "Adopted by 4 teams in a month."
+          ],
+          "learnings": "A fixed output format is worth more than a long prompt."
+        }
+      }
+    ]
+  },
+  "certificates": {
+    "eyebrow": "05 · Courses and certificates",
+    "title": "Courses and",
+    "titleHl": "certificates",
+    "lede": "Continuous learning: official certifications and courses I've actually used at work.",
+    "labels": {
+      "credential": "View credential",
+      "certificate": "View certificate",
+      "completed": "Completed",
+      "hours": "{n} h",
+      "credentialId": "ID",
+      "countAria": "{n} certificates",
+      "ariaCredential": "View credential for {name} (opens in a new tab)",
+      "ariaCertificate": "View certificate for {name} (opens in a new tab)",
+      "more": "Show {n} more certificates",
+      "less": "Show less"
+    },
+    "institutions": [
+      {
+        "id": "google",
+        "name": "Google Cloud Skills Boost",
+        "icon": "i-googlecloud",
+        "brand": "#4285F4"
+      },
+      {
+        "id": "databricks",
+        "name": "Databricks",
+        "icon": "i-databricks",
+        "brand": "#FF3621"
+      },
+      {
+        "id": "asimov",
+        "name": "Asimov Academy",
+        "icon": "i-asimov",
+        "brand": "#14B8A6"
+      },
+      {
+        "id": "udemy",
+        "name": "Udemy",
+        "icon": "i-udemy",
+        "brand": "#A435F0"
+      },
+      {
+        "id": "dsa",
+        "name": "Data Science Academy",
+        "icon": "i-dsa",
+        "brand": "#F59E0B"
+      }
+    ],
+    "items": [
+      {
+        "name": "Modernize Infrastructure and Applications with Google Cloud",
+        "institution": "google",
+        "date": "2026-10",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://www.skills.google/public_profiles/6d162166-5d69-4738-9a32-b754e9a24a6c/badges/28688776?locale=pt_BR",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Innovating with Google Cloud Artificial Intelligence",
+        "institution": "google",
+        "date": "2026-09",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://www.skills.google/public_profiles/6d162166-5d69-4738-9a32-b754e9a24a6c/badges/28371350?locale=pt_BR",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Exploring Data Transformation with Google Cloud",
+        "institution": "google",
+        "date": "2026-09",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://www.skills.google/public_profiles/6d162166-5d69-4738-9a32-b754e9a24a6c/badges/27885947",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Digital Transformation with Google Cloud",
+        "institution": "google",
+        "date": "2026-09",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://www.skills.google/public_profiles/6d162166-5d69-4738-9a32-b754e9a24a6c/badges/27509646",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Create ML Models with BigQuery ML",
+        "institution": "google",
+        "date": "2026-08",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://www.credly.com/badges/3f0769d3-991f-4986-81a2-2a6d83b0edbc",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Manage Data Models in Looker",
+        "institution": "google",
+        "date": "2026-08",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://www.credly.com/badges/9bc6d7d3-e5f5-4ef6-a26a-d75cfc156625",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Develop GenAI Apps with Gemini",
+        "institution": "google",
+        "date": "2026-08",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://www.credly.com/badges/0290ba85-ef63-47ba-ad4a-54ae47e97718",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Orchestrate Multi-agent Workflows with Gemini Enterprise",
+        "institution": "google",
+        "date": "2026-08",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://www.credly.com/badges/03e65a54-c27f-4be2-ad13-723566f38063",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Gen AI Apps: Transform Your Work",
+        "institution": "google",
+        "date": "2026-08",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://www.skills.google/public_profiles/6d162166-5d69-4738-9a32-b754e9a24a6c/badges/25256294?locale=pt_BR",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Human-Centered AI",
+        "institution": "google",
+        "date": "2026-08",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://www.skills.google/public_profiles/6d162166-5d69-4738-9a32-b754e9a24a6c/badges/26662976?locale=pt_BR",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Gen AI Agents: Transform Your Organization",
+        "institution": "google",
+        "date": "2026-08",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://www.skills.google/public_profiles/6d162166-5d69-4738-9a32-b754e9a24a6c/badges/26618533?locale=pt_BR",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Create Embeddings, Vector Search, and RAG with BigQuery",
+        "institution": "google",
+        "date": "2026-03",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://www.skills.google/public_profiles/6d162166-5d69-4738-9a32-b754e9a24a6c/badges/22740111?locale=pt_BR",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Encoder-Decoder Architecture",
+        "institution": "google",
+        "date": "2024-11",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://www.skills.google/public_profiles/6d162166-5d69-4738-9a32-b754e9a24a6c/badges/8365634",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Machine Learning Operations (MLOps) for Generative AI",
+        "institution": "google",
+        "date": "2024-08",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://www.skills.google/public_profiles/6d162166-5d69-4738-9a32-b754e9a24a6c/badges/10447024",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Transformer Models and BERT Model",
+        "institution": "google",
+        "date": "2024-08",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://www.skills.google/public_profiles/6d162166-5d69-4738-9a32-b754e9a24a6c/badges/10507022",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Introduction to Generative AI",
+        "institution": "google",
+        "date": "2024-03",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://www.skills.google/public_profiles/6d162166-5d69-4738-9a32-b754e9a24a6c/badges/8229006",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Generative AI Fundamentals",
+        "institution": "google",
+        "date": "2024-03",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://www.skills.google/public_profiles/6d162166-5d69-4738-9a32-b754e9a24a6c/badges/8229184",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Introduction to Large Language Models",
+        "institution": "google",
+        "date": "2024-02",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://www.skills.google/public_profiles/6d162166-5d69-4738-9a32-b754e9a24a6c/badges/8164091",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Generative AI Fundamentals",
+        "institution": "databricks",
+        "date": "2026-02",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://credentials.databricks.com/0c534ea3-ce8b-4bf0-b1cb-4c23291a8973#acc.DWMHIPqf",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Databricks AI Agent Fundamentals",
+        "institution": "databricks",
+        "date": "2026-02",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://credentials.databricks.com/2c6ab2ee-4729-4ad5-839e-7a349cf0ce43#acc.Hc0qYlyv",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Databricks Fundamentals",
+        "institution": "databricks",
+        "date": "2026-02",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://credentials.databricks.com/67def0b9-c14d-4244-8d00-067d7ae3ec00#acc.hbXgJK23",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Build Data Pipelines with Lakeflow Declarative Pipelines",
+        "institution": "databricks",
+        "date": "2026-02",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://credentials.databricks.com/ef03841b-ff74-4d5d-a2e3-bf512d3240d0?username=luizdosreis42914",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Data Ingestion With Delta Lake",
+        "institution": "databricks",
+        "date": "2026-02",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://credentials.databricks.com/b5c7b684-60bf-42ad-8384-166e4ea339ad?username=luizdosreis42914",
+        "certificateUrl": ""
+      },
+      {
+        "name": "System Design",
+        "institution": "asimov",
+        "date": "2026-08",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://hub.asimov.academy/validar-certificado/e49d6326-2bf6-4373-9b4a-d6c463c32bf7",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Git & GitHub",
+        "institution": "asimov",
+        "date": "2026-03",
+        "hours": null,
+        "credentialId": "d7f154d5-8a06-4035-8f2b-12d884119632",
+        "credentialUrl": "https://hub.asimov.academy/validar-certificado/d7f154d5-8a06-4035-8f2b-12d884119632",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Creating Web Applications with Streamlit",
+        "institution": "asimov",
+        "date": "2026-03",
+        "hours": null,
+        "credentialId": "fac128ea-3c38-47b2-98a2-8e8489752ad9",
+        "credentialUrl": "https://hub.asimov.academy/validar-certificado/fac128ea-3c38-47b2-98a2-8e8489752ad9",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Dashboard Creation with Dash",
+        "institution": "asimov",
+        "date": "2026-03",
+        "hours": null,
+        "credentialId": "672d4cf6-9034-43eb-826e-5c698f99dd12",
+        "credentialUrl": "https://hub.asimov.academy/validar-certificado/672d4cf6-9034-43eb-826e-5c698f99dd12",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Creating Agents with Agno",
+        "institution": "asimov",
+        "date": "2026-03",
+        "hours": null,
+        "credentialId": "a707a9d9-bd8b-4362-8458-d1c56090b82f",
+        "credentialUrl": "https://hub.asimov.academy/validar-certificado/a707a9d9-bd8b-4362-8458-d1c56090b82f",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Prompt Engineering",
+        "institution": "asimov",
+        "date": "2024-05",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://hub.asimov.academy/validar-certificado/52d1c473-42c9-11ef-92e4-42010a80001b/",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Data Architecture and Big Data",
+        "institution": "udemy",
+        "date": "2025-10",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://www.udemy.com/certificate/UC-41aa07b3-1107-477e-840b-486a0b02470d/",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Data Engineer and Big Data",
+        "institution": "udemy",
+        "date": "2025-09",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://www.udemy.com/certificate/UC-ae0da6bc-8043-47b7-8ff5-e19436f22234/",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Data Engineer with Databricks",
+        "institution": "udemy",
+        "date": "2025-09",
+        "hours": null,
+        "credentialId": "",
+        "credentialUrl": "https://www.udemy.com/certificate/UC-c9d03a55-f8c6-482b-a0cd-90e85a39707f/",
+        "certificateUrl": ""
+      },
+      {
+        "name": "Power BI for Business Intelligence",
+        "institution": "dsa",
+        "date": "2026-10",
+        "hours": null,
+        "credentialId": "6462fe1b2bb04988150abc99",
+        "credentialUrl": "https://mycourse.app/FRiImBWu17gVPWMcC",
+        "certificateUrl": ""
+      }
+    ]
+  },
+  "contact": {
+    "placeholder": true,
+    "eyebrow": "06 · Contact",
+    "title": "Let's",
+    "titleHl": "talk?",
+    "text": "Data projects, analytics engineering or just a chat about stacks. I reply within two business days.",
+    "email": "luizroberto.zl15@gmail.com",
+    "emailLabel": "Email",
+    "copied": "copied!",
+    "mailCta": "Send an email",
+    "linkedinLabel": "LinkedIn",
+    "linkedinUrl": "https://www.linkedin.com/in/luiz-roberto-costa-dos-reis-a23178187/",
+    "linkedinHint": "Full career history",
+    "githubLabel": "GitHub",
+    "githubUrl": "https://github.com/LuuizRoberto",
+    "githubHint": "Project code",
+    "cvLabel": "Download CV",
+    "cvUrl": "assets/cv/luiz-reis-cv-en.pdf",
+    "cvFile": "Luiz-Reis-CV-EN.pdf",
+    "marquee": [
+      "bigquery",
+      "dataform",
+      "sql",
+      "python",
+      "spark",
+      "databricks",
+      "looker",
+      "github",
+      "claude",
+      "gemini"
+    ],
+    "phoneLabel": "WhatsApp",
+    "phoneDisplay": "+55 11 99307-1976",
+    "phoneUrl": "https://wa.me/5511993071976",
+    "_falta": "os PDFs do CV em assets/cv/ (luiz-reis-cv-pt.pdf / luiz-reis-cv-en.pdf)"
+  },
+  "footer": {
+    "top": "Back to top ↑",
+    "cv": "Résumé (PDF)",
+    "built": "Hand-made with HTML, CSS and JavaScript — no frameworks."
+  }
+}

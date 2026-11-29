@@ -1,0 +1,9 @@
+# sistema
+.DS_Store
+__pycache__/
+
+# foto original da câmera (10 MB, com EXIF): o site usa as versões web luiz-reis-800/1400.jpg
+assets/img/DSC00303.jpg
+
+# HTML temporário do gerador do CV (python3 tools/cv/build_cv.py --html)
+assets/cv/_cv-*.html

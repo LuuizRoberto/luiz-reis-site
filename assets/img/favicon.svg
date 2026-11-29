@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- monograma LR do DS (o R morde o pé do L), sobre o fundo #050505 -->
+  <rect width="64" height="64" rx="14" fill="#050505"/>
+  <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/>
+    <text x="31" y="45" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="36" font-weight="700" fill="#000" stroke="#000" stroke-width="3">R</text></mask>
+  <text x="9" y="45" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="36" font-weight="700" fill="#2DD4BF" mask="url(#m)">L</text>
+  <text x="31" y="45" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="36" font-weight="700" fill="#F5F3EE">R</text>
+</svg>

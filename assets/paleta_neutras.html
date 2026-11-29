@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paletas neutras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --display: "Fraunces", Georgia, serif; --sans: "Inter", ui-sans-serif, system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #111; font: 400 1rem/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 56px clamp(16px, 3vw, 40px) 80px; }
+.top h1 { margin: 0; font: 500 clamp(2rem, 4vw, 3.25rem)/1.05 var(--display); letter-spacing: -.02em; }
+.top p { margin: 12px 0 36px; color: #555; max-width: 66ch; }
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 620px), 1fr)); gap: 28px; }
+
+/* cada paleta só define tokens; o mini hero é o mesmo */
+.pal { --line: color-mix(in srgb, var(--ink) 11%, transparent);
+  border-radius: 26px; overflow: hidden; background: var(--bg); color: var(--ink);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 30px 60px -44px rgba(0,0,0,.4); }
+
+.stage { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: 22px; padding: 30px 28px; isolation: isolate; overflow: hidden; }
+.stage::before { content: ""; position: absolute; z-index: -1; width: 70%; aspect-ratio: 1; right: -14%; top: -30%; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--glow), transparent); }
+.stage::after { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 1px); background-size: 18px 18px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 60% at 70% 30%, #000, transparent); mask-image: radial-gradient(ellipse 60% 60% at 70% 30%, #000, transparent); }
+.copy { display: grid; gap: 11px; container-type: inline-size; }
+.eb { display: flex; align-items: center; gap: 8px; font: 500 .5625rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.eb::before { content: ""; width: 26px; height: 1px; background: color-mix(in srgb, var(--ink) 30%, transparent); }
+.eb i { width: 5px; height: 5px; border-radius: 50%; background: var(--pos); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pos) 18%, transparent); }
+.name { margin: 0; font: 600 29cqi/.92 var(--display); letter-spacing: -.035em; font-variation-settings: "opsz" 144; white-space: nowrap; }
+.name span { color: var(--accent); }
+.sub { font: 500 .9375rem/1.25 var(--sans); letter-spacing: -.02em; }
+.sub b { color: var(--accent); font-weight: 500; }
+.lede { font-size: .8125rem; color: var(--ink-2); }
+.lede em { font: italic 500 1.1em/1 var(--display); color: var(--action); background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 1px; }
+.ctas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.b { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 999px; font: 500 .75rem/1 var(--sans); }
+.b-solid { background: var(--ink); color: var(--bg); }
+.b-line { position: relative; background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.b-line::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: -1px; height: 1.5px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); }
+
+.photo { position: relative; justify-self: end; width: min(100%, 210px); }
+.photo .fr { aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: var(--soft); box-shadow: 0 0 0 1px var(--line), 0 26px 44px -28px rgba(0,0,0,.45); }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
+.q { position: absolute; left: -36%; bottom: 9%; width: 160px; padding: 8px 10px; border-radius: 12px; background: color-mix(in srgb, var(--card) 86%, transparent);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 0 0 1px var(--line), 0 14px 30px -16px rgba(0,0,0,.35); font: 400 .5625rem/1.5 var(--mono); color: var(--ink-2); }
+.q b { color: var(--action); font-weight: 500; }
+.q .r { color: var(--ink); font-family: var(--sans); font-size: .625rem; font-weight: 500; }
+.q .ok { color: var(--pos); }
+
+.info { display: grid; gap: 12px; padding: 20px 28px 24px; background: var(--card); border-top: 1px solid var(--line); }
+.info-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.info h2 { margin: 0; font: 500 1.375rem/1.1 var(--display); letter-spacing: -.02em; }
+.mood { font: 400 .6875rem/1 var(--mono); color: var(--ink-2); }
+.info p { margin: 0; font-size: .8125rem; color: var(--ink-2); }
+.src { font: 400 .625rem/1.5 var(--mono) !important; }
+.sw { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.sw div { display: grid; gap: 4px; font: 400 .5625rem/1.3 var(--mono); color: var(--ink-2); min-width: 0; }
+.sw i { display: block; height: 30px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line); }
+.sw b { display: block; color: var(--ink); font: 500 .625rem/1.2 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+@media (max-width: 560px) {
+  .stage { grid-template-columns: minmax(0, 1fr); padding: 24px 18px; }
+  .photo { justify-self: stretch; width: 100%; }
+  .q { position: relative; left: auto; bottom: auto; width: auto; margin: -40px 10px 0; }
+  .sw { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <h1>Oito paletas neutras</h1>
+    <p>Base em papel, pedra, linho e grafite, com um acento discreto em cada uma. As cores vêm das partes neutras das referências: o papel e o carvão do void-03, os cinzas do Mixpanel e do Lumina, o creme do Fernando. "Reis" leva o acento; o tom que o cursor acende aparece só nas amostras, dentro da mesma família.</p>
+  </header>
+  <div class="list" id="list"></div>
+</main>
+
+<script>
+(function () {
+  /* bg, card, ink, ink-2, accent (nome), action (links, texto pequeno), hot (cursor), soft, glow, pos */
+  var P = [
+    { t: '1 · Grafite', mood: 'monocromático · mais sóbrio',
+      d: 'Só tons de cinza quente. "Reis" sai em cinza-médio e a cor fica toda por conta da foto. É a mais minimalista e a mais "atemporal".',
+      src: 'Mixpanel (#1F2023, #FAFAFA, #EAEAEA) · Lumina (#525252, #A3A3A3)',
+      c: { bg: '#FAFAF9', card: '#FFFFFF', ink: '#1C1C1E', ink2: '#5C5C60', accent: '#7A7A80', action: '#3F3F46', hot: '#1C1C1E', soft: '#ECECEC', glow: 'rgba(120,120,128,.18)', pos: '#4D7C5B' } },
+    { t: '2 · Papel & Carvão', mood: 'editorial · jornal',
+      d: 'Papel bege, carvão quente e um taupe no "Reis". Parece página de revista impressa. Neutra, mas com calor.',
+      src: 'void-03 (#F3EFE5, #DED9CF, #2B2A27, #55534D) · Fernando (creme)',
+      c: { bg: '#F3EFE5', card: '#F9F6EF', ink: '#2B2A27', ink2: '#5F5B53', accent: '#8C8274', action: '#55534D', hot: '#2B2A27', soft: '#DED9CF', glow: 'rgba(140,130,116,.22)', pos: '#6B7D4F' } },
+    { t: '3 · Areia & Terracota', mood: 'quente · acolhedor',
+      d: 'Areia clara com uma terracota apagada no acento. É o vermelho da primeira rodada, só que neutralizado. Combina com o tom da pele e da madeira.',
+      src: 'Fernando (creme) · void-03 (papel) · Mixpanel (coral, dessaturado)',
+      c: { bg: '#F5F1EA', card: '#FBF8F3', ink: '#2A2522', ink2: '#625A54', accent: '#A65A40', action: '#8A4A34', hot: '#C47457', soft: '#E9E0D4', glow: 'rgba(166,90,64,.16)', pos: '#6B7D4F' } },
+    { t: '4 · Pedra & Sálvia', mood: 'calmo · natural',
+      d: 'Cinza-pedra com um verde-sálvia acinzentado. É o "verde" que conversa com as árvores da foto, só que sem a saturação do teal.',
+      src: 'void-03 (#C7C1B6) · Asimov (teal, dessaturado) · Fernando (off-white)',
+      c: { bg: '#F3F3EF', card: '#FAFAF7', ink: '#1F2421', ink2: '#58605A', accent: '#6E816F', action: '#4F6150', hot: '#8A9C8A', soft: '#E1E4DD', glow: 'rgba(110,129,111,.2)', pos: '#4F6150' } },
+    { t: '5 · Linho & Oliva', mood: 'orgânico · elegante',
+      d: 'Linho cru com um oliva escuro. Tem um quê de alfaiataria: discreta, mas com personalidade.',
+      src: 'void-03 (papel, #BDB8AD) · Fernando (creme)',
+      c: { bg: '#F6F4EE', card: '#FBFAF6', ink: '#23241F', ink2: '#5D5E55', accent: '#75703F', action: '#5C5832', hot: '#958F57', soft: '#E6E2D6', glow: 'rgba(117,112,63,.18)', pos: '#5C5832' } },
+    { t: '6 · Névoa & Ardósia', mood: 'corporativo · frio',
+      d: 'Branco-névoa e ardósia: um cinza-azulado bem apagado, longe do azul vivo. É a mais "LinkedIn" e a mais séria.',
+      src: 'Mixpanel (cinzas frios) · void-03 (#C9D7E7, #13243C, dessaturado)',
+      c: { bg: '#F4F5F6', card: '#FAFBFB', ink: '#1C2228', ink2: '#56606A', accent: '#5B6B7A', action: '#44525F', hot: '#7D8C9A', soft: '#E2E6EA', glow: 'rgba(91,107,122,.18)', pos: '#4D7C5B' } },
+    { t: '7 · Creme & Mocha', mood: 'quente · sofisticado',
+      d: 'Creme com marrom-mocha. Lembra café e couro: aconchegante e premium ao mesmo tempo.',
+      src: 'Fernando (creme) · void-03 (#55534D, #2B2A27)',
+      c: { bg: '#F7F3EE', card: '#FCFAF7', ink: '#2E2420', ink2: '#66594F', accent: '#8B6B57', action: '#6E5444', hot: '#A88672', soft: '#EADFD4', glow: 'rgba(139,107,87,.18)', pos: '#6B7D4F' } },
+    { t: '8 · Off-white & Ocre', mood: 'editorial · com brilho',
+      d: 'Quase branco, tinta preta e um ocre dourado contido no "Reis". Neutra, com um único ponto de luz quente.',
+      src: 'Fernando (off-white) · Lumina (laranja, levado a ocre) · void-03 (tinta)',
+      c: { bg: '#FAF8F4', card: '#FFFEFB', ink: '#1E1D1A', ink2: '#5E5B54', accent: '#A8843F', action: '#7D6230', hot: '#C29E57', soft: '#EFE8DA', glow: 'rgba(168,132,63,.18)', pos: '#6B7D4F' } }
+  ];
+  function vars(c) {
+    return '--bg:' + c.bg + ';--card:' + c.card + ';--ink:' + c.ink + ';--ink-2:' + c.ink2 + ';--accent:' + c.accent + ';--action:' + c.action +
+      ';--hot:' + c.hot + ';--soft:' + c.soft + ';--glow:' + c.glow + ';--pos:' + c.pos;
+  }
+  var SW = [['Fundo', 'bg'], ['Tinta', 'ink'], ['Acento (Reis)', 'accent'], ['Ação / links', 'action'], ['Cursor', 'hot'], ['Suave', 'soft']];
+  document.getElementById('list').innerHTML = P.map(function (p) {
+    return '<section class="pal" style="' + vars(p.c) + '">' +
+      '<div class="stage"><div class="copy">' +
+        '<p class="eb"><i></i>Portfólio · Trajetória · Stack</p>' +
+        '<h2 class="name">Luiz <span>Reis</span></h2>' +
+        '<p class="sub">Analytics Engineer <b>·</b> Data &amp; Analytics</p>' +
+        '<p class="lede">Transformo dados brutos em <em>métricas</em></p>' +
+        '<div class="ctas"><span class="b b-solid">Ver projetos ↓</span><span class="b b-line">Vamos conversar →</span></div>' +
+      '</div><div class="photo"><div class="fr"><img src="img/luiz-reis-800.jpg" alt=""></div>' +
+        '<div class="q"><b>SELECT</b> * <b>FROM</b> mart_luiz_reis<div class="r">Analytics Engineer</div><div class="ok">● 1 row · fresh</div></div>' +
+      '</div></div>' +
+      '<div class="info"><div class="info-h"><h2>' + p.t + '</h2><span class="mood">' + p.mood + '</span></div><p>' + p.d + '</p><p class="src">de: ' + p.src + '</p><div class="sw">' +
+        SW.map(function (s) { return '<div><i style="background:' + p.c[s[1]] + '"></i><b>' + s[0] + '</b>' + p.c[s[1]] + '</div>'; }).join('') +
+      '</div></div></section>';
+  }).join('');
+})();
+</script>
+</body>
+</html>
